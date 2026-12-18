@@ -66,7 +66,7 @@ and [metadata reference](https://mesh-research.github.io/knowledge-commons-works
 * **Owner**: `parent.access.owned_by` is the member (full name, email, KC username).
 * **Kinds of work**: KC Works' own list (`stemed_deposit/data/resource_types.json`). The form offers STEMEd+'s
   common kinds first (`convert.STEMED_KINDS`). KC Works has no "instrument" type, so instruments are deposited as
-  `textDocument-other` with the keyword "instrument".
+  `other` with the keyword "instrument".
 * **Licences**: KC Works' list (`stemed_deposit/data/licenses.json`), matched from licence URLs. Text-mining
   licences are ignored. A publisher licence that isn't open isn't matched, and the member chooses.
 

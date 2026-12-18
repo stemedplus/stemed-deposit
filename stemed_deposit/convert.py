@@ -25,12 +25,12 @@ LICENCES = json.loads((DATA / "licenses.json").read_text())["licenses"]
 LICENCE_IDS = {x["id"]: x["title"] for x in LICENCES}
 
 #: Kinds of work the STEMEd+ form offers first, with the KC Works type each becomes and a keyword it adds.
-#: KC Works has no "instrument" type, so instruments are deposited as documents tagged "instrument".
+#: KC Works has no "instrument" type, so instruments are deposited as "other" tagged "instrument".
 STEMED_KINDS = {
     "Journal article": ("textDocument-journalArticle", ""),
     "Preprint": ("textDocument-preprint", ""),
     "Data set": ("dataset", ""),
-    "Instrument (survey, concept inventory, protocol, rubric)": ("textDocument-other", "instrument"),
+    "Instrument (survey, concept inventory, protocol, rubric)": ("other", "instrument"),
     "Poster": ("presentation-conferencePoster", ""),
     "Slides or talk": ("presentation-slides", ""),
     "Teaching material": ("instructionalResource-other", ""),

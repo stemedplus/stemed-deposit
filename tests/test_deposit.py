@@ -163,7 +163,7 @@ class Import(unittest.TestCase):
     def test_stemed_kinds(self):
         card = convert.apply_kind(lookup.rough_card("Ruiz, A. (2022). Love for Ice Cream Inventory. Instrument."),
                                   "Instrument (survey, concept inventory, protocol, rubric)")
-        self.assertEqual(card["resource_type"], "textDocument-other")
+        self.assertEqual(card["resource_type"], "other")
         self.assertIn("instrument", card["keywords"])
         for rtype, _ in convert.STEMED_KINDS.values():
             self.assertIn(rtype, convert.RESOURCE_TYPES)
