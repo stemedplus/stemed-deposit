@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this resource, please cite it as below."
+title: "STEMEd+ Deposit: bulk upload to the STEMEd+ Library (STEMEd+ Commons)"
+authors:
+  - name: "STEMEd+ Commons"
+license: MIT
+repository-code: "https://github.com/stemedplus/stemed-deposit"

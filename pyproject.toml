@@ -1,0 +1,10 @@
+[project]
+name = "stemed-deposit"
+version = "0.1.0"
+description = "Describe STEMEd+ members' works from a DOI or citation and prepare them for KC Works' import API"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[tool.setuptools.package-data]
+stemed_deposit = ["data/*.json"]

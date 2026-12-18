@@ -1,0 +1,12 @@
+{"indexed":{"date-parts":[[2026,11,2]]},"publisher":"Springer Science and Business Media LLC","issue":"3-4",
+ "license":[{"start":{"date-parts":[[2025,3,10]]},"content-version":"tdm","delay-in-days":0,"URL":"https://www.springernature.com/gp/researchers/text-and-data-mining"},
+            {"start":{"date-parts":[[2025,3,10]]},"content-version":"vor","delay-in-days":0,"URL":"http://creativecommons.org/licenses/by/4.0/"}],
+ "abstract":"<jats:title>Abstract</jats:title><jats:p>We measured love for ice cream in 412 undergraduates &amp; found it rose with temperature.</jats:p>",
+ "DOI":"10.5555/ICECREAM.2025.001","type":"article-journal","page":"345-361","source":"Crossref",
+ "title":"Measuring love for ice cream","subtitle":["A concept inventory"],"prefix":"10.5555","volume":"148",
+ "author":[{"ORCID":"https://orcid.org/0000-0002-1825-0097","authenticated-orcid":true,"given":"Ana","family":"Ruiz","sequence":"first","affiliation":[]},
+           {"given":"Ben","family":"Kowalski","sequence":"additional","affiliation":[]},
+           {"name":"Ice Cream Research Group","sequence":"additional","affiliation":[]}],
+ "member":"297","container-title":"Journal of Frozen Desserts Education","language":"en",
+ "issued":{"date-parts":[[2025,3,10]]},"ISSN":["0165-0009","1573-1480"],"subject":["General Education","Frozen desserts"],
+ "URL":"https://doi.org/10.5555/icecream.2025.001"}

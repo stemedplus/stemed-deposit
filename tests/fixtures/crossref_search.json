@@ -1,0 +1,7 @@
+{"status":"ok","message-type":"work-list","message":{"items":[
+ {"DOI":"10.5555/icecream.2025.001","score":96.2,"type":"journal-article","title":["Measuring love for ice cream"],
+  "author":[{"given":"Ana","family":"Ruiz"},{"given":"Ben","family":"Kowalski"}],"issued":{"date-parts":[[2025,3,10]]},
+  "container-title":["Journal of Frozen Desserts Education"]},
+ {"DOI":"10.5555/icecream.2019.007","score":41.0,"type":"journal-article","title":["Ice cream and memory"],
+  "author":[{"given":"Zoe","family":"Lin"}],"issued":{"date-parts":[[2019]]},"container-title":["Dessert Studies"]},
+ {"DOI":"10.5555/unrelated","score":12.5,"type":"journal-article","title":["Something else"],"issued":{"date-parts":[[2001]]}}]}}

@@ -1,0 +1,317 @@
+{
+ "source": "https://github.com/MESH-Research/knowledge-commons-works/blob/e755b32/app_data/vocabularies/resource_types.yaml",
+ "types": [
+  {
+   "id": "audiovisual",
+   "title": "Audiovisual"
+  },
+  {
+   "id": "audiovisual-documentary",
+   "title": "Documentary"
+  },
+  {
+   "id": "audiovisual-interviewRecording",
+   "title": "Interview recording"
+  },
+  {
+   "id": "audiovisual-musicalRecording",
+   "title": "Musical recording"
+  },
+  {
+   "id": "audiovisual-other",
+   "title": "Other audiovisual material"
+  },
+  {
+   "id": "audiovisual-performance",
+   "title": "Performance"
+  },
+  {
+   "id": "audiovisual-podcastEpisode",
+   "title": "Podcast episode"
+  },
+  {
+   "id": "audiovisual-audioRecording",
+   "title": "Audio recording"
+  },
+  {
+   "id": "audiovisual-videoRecording",
+   "title": "Video recording"
+  },
+  {
+   "id": "dataset",
+   "title": "Dataset"
+  },
+  {
+   "id": "image",
+   "title": "Image"
+  },
+  {
+   "id": "image-chart",
+   "title": "Chart or graph"
+  },
+  {
+   "id": "image-diagram",
+   "title": "Diagram"
+  },
+  {
+   "id": "image-figure",
+   "title": "Figure"
+  },
+  {
+   "id": "image-map",
+   "title": "Map"
+  },
+  {
+   "id": "image-visualArt",
+   "title": "Visual art"
+  },
+  {
+   "id": "image-photograph",
+   "title": "Photograph"
+  },
+  {
+   "id": "image-other",
+   "title": "Other image"
+  },
+  {
+   "id": "instructionalResource",
+   "title": "Instructional resource"
+  },
+  {
+   "id": "instructionalResource-curriculum",
+   "title": "Curriculum"
+  },
+  {
+   "id": "instructionalResource-lessonPlan",
+   "title": "Lesson plan"
+  },
+  {
+   "id": "instructionalResource-syllabus",
+   "title": "Syllabus"
+  },
+  {
+   "id": "instructionalResource-other",
+   "title": "Other instructional resource"
+  },
+  {
+   "id": "presentation",
+   "title": "Presentation"
+  },
+  {
+   "id": "presentation-conferencePaper",
+   "title": "Conference paper"
+  },
+  {
+   "id": "presentation-conferencePoster",
+   "title": "Conference poster"
+  },
+  {
+   "id": "presentation-presentationText",
+   "title": "Presentation text"
+  },
+  {
+   "id": "presentation-slides",
+   "title": "Slides"
+  },
+  {
+   "id": "presentation-other",
+   "title": "Other presentation material"
+  },
+  {
+   "id": "software",
+   "title": "Software"
+  },
+  {
+   "id": "software-3DModel",
+   "title": "3D Model"
+  },
+  {
+   "id": "software-application",
+   "title": "Application"
+  },
+  {
+   "id": "software-computationalModel",
+   "title": "Computational model"
+  },
+  {
+   "id": "software-computationalNotebook",
+   "title": "Computational notebook"
+  },
+  {
+   "id": "software-service",
+   "title": "Software service"
+  },
+  {
+   "id": "software-other",
+   "title": "Other software resource"
+  },
+  {
+   "id": "textDocument",
+   "title": "Text Document"
+  },
+  {
+   "id": "textDocument-abstract",
+   "title": "Abstract"
+  },
+  {
+   "id": "textDocument-bibliography",
+   "title": "Bibliography"
+  },
+  {
+   "id": "textDocument-blogPost",
+   "title": "Blog post"
+  },
+  {
+   "id": "textDocument-book",
+   "title": "Book"
+  },
+  {
+   "id": "textDocument-bookSection",
+   "title": "Book section"
+  },
+  {
+   "id": "textDocument-conferenceProceeding",
+   "title": "Conference proceeding"
+  },
+  {
+   "id": "textDocument-dataManagementPlan",
+   "title": "Data management plan"
+  },
+  {
+   "id": "textDocument-documentation",
+   "title": "Technical documentation"
+  },
+  {
+   "id": "textDocument-editorial",
+   "title": "Editorial"
+  },
+  {
+   "id": "textDocument-essay",
+   "title": "Essay"
+  },
+  {
+   "id": "textDocument-interviewTranscript",
+   "title": "Interview transcript"
+  },
+  {
+   "id": "textDocument-journal",
+   "title": "Journal"
+  },
+  {
+   "id": "textDocument-journalArticle",
+   "title": "Journal article"
+  },
+  {
+   "id": "textDocument-legalComment",
+   "title": "Legal comment"
+  },
+  {
+   "id": "textDocument-legalResponse",
+   "title": "Legal response"
+  },
+  {
+   "id": "textDocument-magazineArticle",
+   "title": "Magazine article"
+  },
+  {
+   "id": "textDocument-monograph",
+   "title": "Monograph"
+  },
+  {
+   "id": "textDocument-musicalNotation",
+   "title": "Musical notation"
+  },
+  {
+   "id": "textDocument-newspaperArticle",
+   "title": "Newspaper article"
+  },
+  {
+   "id": "textDocument-onlinePublication",
+   "title": "Online publication"
+  },
+  {
+   "id": "textDocument-poeticWork",
+   "title": "Poetic work"
+  },
+  {
+   "id": "textDocument-preprint",
+   "title": "Preprint"
+  },
+  {
+   "id": "textDocument-proceedingsPaper",
+   "title": "Conference proceedings paper"
+  },
+  {
+   "id": "textDocument-proposal",
+   "title": "Proposal"
+  },
+  {
+   "id": "textDocument-report",
+   "title": "Report"
+  },
+  {
+   "id": "textDocument-workingPaper",
+   "title": "Working paper"
+  },
+  {
+   "id": "textDocument-review",
+   "title": "Review"
+  },
+  {
+   "id": "textDocument-technicalStandard",
+   "title": "Technical standard"
+  },
+  {
+   "id": "textDocument-thesis",
+   "title": "Thesis or dissertation"
+  },
+  {
+   "id": "textDocument-whitePaper",
+   "title": "White paper"
+  },
+  {
+   "id": "textDocument-other",
+   "title": "Other text document"
+  },
+  {
+   "id": "other",
+   "title": "Other"
+  },
+  {
+   "id": "other-catalog",
+   "title": "Catalog"
+  },
+  {
+   "id": "other-collection",
+   "title": "Collection"
+  },
+  {
+   "id": "other-event",
+   "title": "Event"
+  },
+  {
+   "id": "other-interactiveResource",
+   "title": "Interactive resource"
+  },
+  {
+   "id": "other-notes",
+   "title": "Notes"
+  },
+  {
+   "id": "other-patent",
+   "title": "Patent"
+  },
+  {
+   "id": "other-peerReview",
+   "title": "Peer review"
+  },
+  {
+   "id": "other-physicalObject",
+   "title": "Physical object"
+  },
+  {
+   "id": "other-workflow",
+   "title": "Workflow"
+  }
+ ]
+}
