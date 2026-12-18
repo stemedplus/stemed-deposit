@@ -1,0 +1,44 @@
+name: Publish the form
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Refresh the shared STEMEd+ look
+        continue-on-error: true
+        run: |
+          git clone --depth 1 https://github.com/stemedplus/stemedplus-theme.git "$RUNNER_TEMP/stemedplus-theme"
+          python "$RUNNER_TEMP/stemedplus-theme/apply.py" .
+      - name: Build the page
+        run: python -m stemed_deposit.site _site
+      - name: Write the page's settings
+        env:
+          DRIVE_API_KEY: ${{ vars.DRIVE_API_KEY }}
+          SUBMIT_OPEN: ${{ vars.SUBMIT_OPEN }}
+        run: python -m stemed_deposit.config_js _site/config.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

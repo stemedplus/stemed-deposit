@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add your works to the STEMEd+ Library · STEMEd+ Commons</title>
+<meta name="description" content="Add several of your works to the STEMEd+ Library on Knowledge Commons Works at once: paste DOIs or citations, check each record, and attach files from Google Drive.">
+<link rel="stylesheet" href="stemedplus-theme.css">
+<style>
+  :root { --ink:#1d2a26; --muted:#5b6b66; --line:#d5dfdb; --soft:#f3f7f5; --green:#014704; --rust:#a3460f; --warn:#8a5a00; --bad:#a1261c; }
+  body { margin:0; color:var(--ink); font-family:"Manrope", system-ui, sans-serif; line-height:1.5; background:#fff; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+  .hero { background:var(--soft); border-bottom:1px solid var(--line); padding:28px 0 22px; }
+  .kicker { text-transform:uppercase; letter-spacing:.08em; font-size:.8rem; color:var(--muted); margin:0 0 4px; font-weight:700; }
+  h1 { margin:0 0 8px; font-size:2rem; line-height:1.2; }
+  .lead { margin:0; max-width:720px; font-size:1.05rem; }
+  .preview { margin:14px 0 0; padding:10px 14px; border-left:4px solid var(--warn); background:#fff8e6; }
+  section.step { border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:22px 0; }
+  section.step > h2 { margin:0 0 4px; font-size:1.25rem; }
+  .step-sub { margin:0 0 14px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px 16px; }
+  label { display:block; font-weight:600; font-size:.92rem; }
+  label .opt { font-weight:400; color:var(--muted); }
+  input[type=text], input[type=email], input[type=url], textarea, select {
+    width:100%; box-sizing:border-box; margin-top:4px; padding:8px 10px; font:inherit; border:1px solid #b8c6c1; border-radius:6px; background:#fff; }
+  textarea { min-height:90px; }
+  .btn { display:inline-block; font:inherit; font-weight:700; padding:9px 16px; border-radius:6px; border:2px solid var(--green);
+    background:var(--green); color:#fff; cursor:pointer; text-decoration:none; }
+  .btn.line { background:#fff; color:var(--green); }
+  .btn.small { padding:4px 10px; font-size:.88rem; border-width:1px; }
+  .btn[disabled] { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; }
+  .note { margin:12px 0 0; padding:10px 14px; background:var(--soft); border-radius:6px; font-size:.94rem; }
+  .note strong { display:block; margin-bottom:2px; }
+  .msg { margin:8px 0 0; font-size:.94rem; }
+  .msg.bad { color:var(--bad); }
+  .files { margin:10px 0 0; padding:0; list-style:none; font-size:.94rem; }
+  .files li { padding:3px 0; border-bottom:1px dashed var(--line); display:flex; justify-content:space-between; gap:12px; }
+  .size { color:var(--muted); white-space:nowrap; }
+  .card { border:1px solid var(--line); border-left:5px solid var(--warn); border-radius:8px; padding:14px 16px; margin:14px 0; }
+  .card.ready { border-left-color:var(--green); }
+  .card-head { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .card-head h3 { margin:0; font-size:1.05rem; }
+  .status { font-size:.88rem; font-weight:700; color:var(--warn); white-space:nowrap; }
+  .card.ready .status { color:var(--green); }
+  .from { margin:2px 0 10px; color:var(--muted); font-size:.88rem; }
+  .people { width:100%; border-collapse:collapse; margin-top:4px; }
+  .people td { padding:2px 4px 2px 0; vertical-align:top; }
+  .people input { margin-top:0; }
+  fieldset { border:0; padding:0; margin:12px 0 0; }
+  legend { font-weight:600; font-size:.92rem; padding:0; }
+  .checks { margin:10px 0 0; padding-left:20px; color:var(--warn); font-size:.92rem; }
+  .matches { margin:8px 0; padding:10px 12px; background:#fff8e6; border-radius:6px; }
+  .matches label { font-weight:400; margin:4px 0; }
+  .pick { max-height:180px; overflow:auto; border:1px solid var(--line); border-radius:6px; padding:6px 10px; margin-top:4px; }
+  .pick label { font-weight:400; }
+  .hint { color:var(--muted); font-size:.88rem; font-weight:400; }
+  .summary { font-weight:600; }
+  @media (max-width: 640px) {
+    .people tr { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px; }
+    .people td { padding:0; }
+    .people td[colspan] { grid-column:1 / -1; }
+  }
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAAGsUlEQVR4nO2bbVAV1xnHf2fvBVQwjDrYWBzUoo4lqFhlMhJjBBzhmowvqTMqpWkN6odmRhMSE9NO0qhNapzYTNJIbNr4EtGZNmpGlPCmwaixscJlAK0vECQVNRa1gCDgvezph8RU3V3u3svlLhV/H5/nvPzPs2fP666gM6YThRI0Wwj5ODAcGAqEdprHelqAOqBWIvYhXXso5LxRYqFrfYJIxW17VUqRAdi6U20AUAVilypcL5JP7d1ObQBm2OYIIbYBYYFSGCCuSyHTye/Iud1459NNCVouBJuAkECrCwAhAjGfUbYGqtVjt4z/6wHfPvldgGKVwgChSiHn3uoJ3wbAwVCh2k/dg93eiOtSdY+hiIsKgKLaVveixgP0VxTbKgDBdKKEzV5zD4z23tIhFfdwBXvQnF7YeAAbatBsRUjpsFqJVQgpZyogR1otxDIE0QqIB63WYSGRSi8b/e8m7F5f9HjkfgCsFmA19q5kHvnDaBzxqTw85mGih0QzoP8A7IqdxhuNXLp2ieNnSiguL+bwiSNIKf2n2o8IkWL3Wln86Em88fTrJI1PRAj9I4XbOVN3lt/teJ3tn+3wVWe34XUAVj31Gr9esBKb4v3icfcXn5D+5lO03WzzOm934dUYsH7pW7yS9hufGg/w5CNz2fnK33zO3x2Y7gGO+FRy1+z1S6XLspbzXk6WqbRCCJY4MjT23GN5XLh6octaTAfAuaGEuOjxuj6X20XuPz6l+uJX3Gi/wYgHhzMz3sGgBwbppq9vrCcyLQp3h9tjvYpQcOe1a+wzXk5lf9kBM9I7xdQs8OOoMYaNP/dNLckvTaf28td32MP6hvHB8o0smDZfkyciPILE8dMocu73VbffMDUGxA6LNfSt2b5G03iA5tZmFq3PoL6xXjdf3I/0AxpoTPWAHwwYbOi70nTV0Nfuamd19hrGjhin8ekFzQpMBaCxpcnQt3L+SxSXH6SlrUXXv2Hv+76rCwCmXgFntdPQlxAzmbKsUpY4MogIj/CntoBgehYo3XCcCdFxnaZRpUp5TQWHTxzh6MmjFJcfNBwD7iYpLhFFaJ+HEIKCN/I09pUfvoyzuky3rJKqUhqaG0zVazoAj8ZOYf/aQoLsQaYK5ruAOKvK2Fq0lW0HttN0w/hVaslpom9wX9Nld8a0FUkcqjxsKq3pleDhE0d4+g+LaXdp52TDwoXCpNET+eMz71K1+TRLZy42nTdQeLUU3v7ZDqZkTuXvp770uqKI8Ag2LnufrSs296ilsNfnAaVVTqZkTiVxRTJbij7i8n8ue5X/58nprFv8prfVdhs+bYfvLEAQO+whpsQ+QkJMAklxiQwZOKTTPKpUmfhMPOU1Fd/b9q7eQ0iQ9k5WCEFyXJLG7qwu49r1a7rlP/+nF6isPWFSfxcDoMe4EWNZlLKIJY4M+oX0003zXk4Wy7KWeyzL8r1Av5B+JMRM1vUdrPhcd0NTca6S5zZmkn0gm+J1Bwjrqz14fmzcVF81+xWPAQjtE0rh7/N1fbFLx/HPf50yzFta5SS/pIB5j/5U4xsysGdcR3gcBK80XTGc+tKS0jxWENpH/5Oi1vZWM/q6HY8BkFLy5eljur4X5mUyN2GOYd6F0xaQMmmGru98fZ03OrsNU5uh3Ud289hY7TsbbA9m16sfU+TcT5GziHPf1NLuamfY4ChmTZ7F9AnJhoemBSUFXVfvB0zNAqF9Qjn5QQVRg6P8UmnrzVZiFo/l63973hIrQuHsptMa+y/e+iVfnDzaZS2mp8HUSSnsee0Tr/YCRqz484us3/V2l8vxB6ZXgvklBaStTe/ykfbav67rMY3Hl4XQqMiRvPurd0iZqD+4GXH2QhXPbcwk77j+lGoVPq8ER0eOYmHiQhJiJvOTkRM0J8BtN9uoOFdJSVUpOw/t5PPKQz3yesxvS2G7zU54aDjB9mAamhtovdkz5nlPdOly9HbcHW6udnJA2lPp9dfj9wNgtQCruR8AqwVYzf0AAM1Wi7CQJgW4aLUKC7moADVWq7AMSY0iEblW67AKidinIF17gA6rxViAG5trr0Ih54WUW6xWE2iElB+SR50CoAZ3/Ba4brWoANKkio5VfL8O2McFKeX8XvIqqFLKdAq4xB3/Cn0lqxllaxCQYvhL7f8/qpTiWQrd224ZtA1Ntc0SUmQD/QOtrptpklL+jMKOfbcbtRf11fIMo9W/KKoSgmDiPbBcVgUiW+KeQ6HUfOzUeVd3MBQ1aLZAPg6M+O73+Z7+i00zUIekRioiF+HKIQ/Da6j/AqoDKglp5Ez1AAAAAElFTkSuQmCC"><!-- sp-share -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STEMEd+ Commons">
+<meta property="og:title" content="Add your works to the STEMEd+ Library · STEMEd+ Commons">
+<meta property="og:description" content="Add several of your works to the STEMEd+ Library on Knowledge Commons Works at once: paste DOIs or citations, check each record, and attach files from Google Drive.">
+<meta property="og:url" content="https://stemedplus.github.io/stemed-deposit/">
+<meta property="og:image" content="https://stemedplus.github.io/stemed-start-here/home/share/stemed-start-here.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="STEMEd+ Commons">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /sp-share -->
+</head>
+<body>
+<div class="sp-bar"><div class="sp-in"><a class="sp-logo" href="https://stemedplus.org/"><img src="stemedplus-commons-logo-white.png" alt="STEMEd+ Commons home" width="263" height="91"></a><input type="checkbox" id="sp-menu-toggle" class="sp-toggle"><label for="sp-menu-toggle" class="sp-burger"><span class="sp-burger-icon" aria-hidden="true"></span>Menu</label><nav class="sp-nav" aria-label="STEMEd+ Commons"><ul class="sp-top"><li><a href="https://stemedplus.github.io/stemed-start-here/">Why STEMEd+?</a></li><li class="sp-has sp-has-mega"><button type="button" class="sp-label" aria-haspopup="true">Find</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega"><div class="sp-group"><p class="sp-head">Careers &amp; Learning</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/">Jobs</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/">Graduate Programs</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/">Professional Development</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html">Where to Publish</a></li></ul></div><div class="sp-group"><p class="sp-head">Research &amp; Funding</p><ul><li><a href="https://stemedplus.github.io/stemed-funding/">Funding</a></li><li><a href="https://stemedplus.github.io/stemed-funded-projects/">Funded Projects</a></li><li><a href="https://stemedplus.github.io/stemed-awards/">Awards</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/">Digest</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/">Conferences</a></li><li><a href="https://stemedplus.github.io/stemed-talks/">Talks &amp; Seminars</a></li><li><a href="https://stemedplus.github.io/stemed-deadlines/">Deadlines</a></li></ul></div><div class="sp-group"><p class="sp-head">People &amp; Communities</p><ul><li><a href="https://stemedplus.github.io/stemed-collaborators/">STEMEd+ People to Meet</a></li><li><a href="https://stemedplus.github.io/stemed-lists/">STEMEd+ Lists to Join</a></li><li><a href="https://stemedplus.github.io/stemed-start-here/sites/">STEMEd+ Sites to Explore</a></li></ul></div><div class="sp-group"><p class="sp-head">Library</p><ul><li><a href="https://works.hcommons.org/collections/stemedplus/records?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Library</a></li><li><a href="https://stemedplus.github.io/humeta-library/">HuMeta Library</a></li><li><a href="https://stemedplus.github.io/stemed-digital-tools/">Digital Tools</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Build</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-one"><div class="sp-group"><p class="sp-head">For You &amp; Your Team</p><ul><li><a href="https://stemedplus.org/humeta/">Describe Your Study with HuMeta</a></li><li><a href="https://stemedplus.github.io/stemed-start-here/profile-helper/">Set Up Your STEMEd+ Profile</a></li><li><a href="https://stemedplus.github.io/stemed-start-here/build/">Create a STEMEd+ Site</a></li><li><a href="https://stemedplus.github.io/stemed-start-here/group-builder/">Create a STEMEd+ List</a></li><li><a href="https://stemedplus.org/contact-us/">Request a STEMEd+ Collection</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Share</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small"><div class="sp-group"><p class="sp-head">Your Work</p><ul><li><a href="https://stemedplus.github.io/stemed-start-here/add-a-work/">Add a Work to the STEMEd+ Library</a></li><li><a href="https://stemedplus.github.io/stemed-start-here/send-us/?topic=talk">Share Your Talk</a></li></ul></div><div class="sp-group"><p class="sp-head">Opportunities</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/#add">Post a Job</a></li><li><a href="https://stemedplus.github.io/stemed-funding/#add">Share a Funding Opportunity</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/#add">Add a Conference</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/#add">Add a Professional Development Program</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/#add">Add a Graduate Program</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html#add">Suggest a Journal</a></li><li><a href="https://stemedplus.github.io/stemed-digital-tools/#add">Suggest a Digital Tool</a></li><li><a href="https://stemedplus.github.io/stemed-funded-projects/#add">Suggest a Federal Program</a></li></ul></div></div></li><li class="sp-has"><a href="https://stemedplus.org/about/">About</a><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-three"><div class="sp-group"><p class="sp-head">Who We Are</p><ul><li><a href="https://stemedplus.org/about/">About STEMEd+</a></li><li><a href="https://stemedplus.org/vision-research/">Vision &amp; Research</a></li><li><a href="https://stemedplus.org/governance/">Governance</a></li><li><a href="https://stemedplus.org/collaborate/">Partner with Us</a></li><li><a href="https://stemedplus.github.io/stemed-start-here/open/">Open by Design</a></li></ul></div><div class="sp-group"><p class="sp-head">Get Help</p><ul><li><a href="https://stemedplus.org/stemed-commons-frequently-asked-questions/">FAQ</a></li><li><a href="https://support.hcommons.org/">Help &amp; Support</a></li><li><a href="https://stemedplus.github.io/stemed-start-here/send-us/">What to Send Us</a></li><li><a href="https://stemedplus.org/contact-us/">Contact Us</a></li><li><a href="https://stemedplus.github.io/stemed-start-here/doors/">Not Sure Where to Start?</a></li></ul></div><div class="sp-group"><p class="sp-head">Policies</p><ul><li><a href="https://about.hcommons.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service<span class="sp-sr"> (opens in a new tab)</span></a></li><li><a href="https://stemedplus.org/privacy/">Privacy Statement</a></li><li><a href="https://about.hcommons.org/guidelines-for-use/" target="_blank" rel="noopener">Guidelines for Use<span class="sp-sr"> (opens in a new tab)</span></a></li></ul></div></div></li><li class="sp-btn"><a href="https://stemedplus.org/join-stemed/">Join STEMEd+</a></li></ul></nav><a class="sp-login" href="https://stemedplus.org/wp-login.php">Log in</a></div></div>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">STEMEd+ Library</p>
+    <h1>Add your works to the STEMEd+ Library</h1>
+    <p class="lead">Deposit several of your works at once in the <a href="https://works.hcommons.org/collections/stemedplus">STEMEd+ Library</a> on Knowledge Commons Works: articles, data sets, instruments, posters, slides, teaching materials. Paste DOIs or citations and the records fill themselves in. You check each one, attach its file, and submit. Each work is yours, under your name, and a STEMEd+ curator adds it to the Library.</p>
+    <p class="preview" id="preview-note"><strong>Preview.</strong> You can try every step, but submitting isn't open yet.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="step" aria-labelledby="h-you">
+    <h2 id="h-you">1. About you</h2>
+    <p class="step-sub">The works will be owned by you in Knowledge Commons Works.</p>
+    <div class="grid">
+      <label>Full name<input type="text" id="o-name" autocomplete="name"></label>
+      <label>Email address<input type="email" id="o-email" autocomplete="email"></label>
+      <label>Knowledge Commons username <span class="opt">(if you have one)</span><input type="text" id="o-kc" autocomplete="username"></label>
+      <label>ORCID iD <span class="opt">(optional)</span><input type="text" id="o-orcid" placeholder="0000-0000-0000-0000"></label>
+    </div>
+    <p class="hint">Use the email address on your Knowledge Commons account, so the works are linked to you.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-files">
+    <h2 id="h-files">2. Your files</h2>
+    <p class="step-sub">Put the files for your works in one folder in your Google Drive. In Drive, choose <strong>Share</strong> and set General access to <strong>Anyone with the link</strong>. Then paste the folder's link here.</p>
+    <label for="folder">Google Drive folder link</label>
+    <div class="row" style="margin-top:0">
+      <input type="url" id="folder" placeholder="https://drive.google.com/drive/folders/…" style="flex:1;min-width:240px">
+      <button class="btn line" id="read-folder" type="button">Read folder</button>
+    </div>
+    <p class="msg" id="folder-msg" role="status"></p>
+    <ul class="files" id="file-list"></ul>
+    <div class="note">
+      <strong>If you'd rather not share a folder by link</strong>
+      A folder must be set to "anyone with the link," which some members may not want even briefly. Those members could use a Google Form with file upload instead, which keeps files private but needs a Google sign-in. That could be a later addition.
+    </div>
+    <div class="note">
+      <strong>Very large files</strong>
+      Very large files, such as big data sets, still go one at a time on KC Works' side. That's handled already.
+    </div>
+    <p class="hint">No file for a work (for example, a published article you can't repost)? Mark it "link only" in step 3. When your works are in the Library, you can stop sharing the folder or delete it.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-works">
+    <h2 id="h-works">3. Your works</h2>
+    <p class="step-sub">Paste DOIs or citations, one per line. Each becomes a card to check and finish.</p>
+    <label for="paste">DOIs or citations</label>
+    <textarea id="paste" placeholder="10.1007/s10584-018-2155-x&#10;Ruiz, A., &amp; Kowalski, B. (2022). Love for ice cream across seasons. Poster presented at NARST."></textarea>
+    <div class="row">
+      <button class="btn" id="look-up" type="button">Look up</button>
+      <button class="btn line" id="blank" type="button">Add a blank card</button>
+      <span class="msg" id="paste-msg" role="status"></span>
+    </div>
+    <div id="cards"></div>
+  </section>
+
+  <section class="step" aria-labelledby="h-send">
+    <h2 id="h-send">4. Submit</h2>
+    <p class="summary" id="summary" role="status">Add at least one work.</p>
+    <ul class="checks" id="all-checks"></ul>
+    <div class="row">
+      <button class="btn" id="submit" type="button" disabled>Submit</button>
+      <button class="btn line" id="download" type="button" disabled>Download a copy</button>
+    </div>
+    <p class="hint">After you submit, we'll email you to confirm it's you, then add the works to Knowledge Commons Works as requests to the STEMEd+ Library. You'll get a link to each one.</p>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="deposit.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CFG = window.STEMED_DEPOSIT || {};
+  var cards = [], folderFiles = [], nextId = 1, DATA = null;
+  var COMMON_LICENCES = ['cc-by-4.0', 'cc-by-sa-4.0', 'cc-by-nc-4.0', 'cc-by-nc-sa-4.0', 'cc0-1.0', 'arr'];
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== false && attrs[k] != null) n.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function size(b) { return b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b >= 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB'; }
+  function owner() { return { full_name: $('o-name').value, email: $('o-email').value, kc_username: $('o-kc').value, orcid: $('o-orcid').value }; }
+
+  fetch('deposit-data.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; Deposit.init(d); });
+
+  // ---- files ----
+  $('read-folder').addEventListener('click', function () {
+    var id = Deposit.driveFolderId($('folder').value), msg = $('folder-msg');
+    msg.className = 'msg'; $('file-list').innerHTML = '';
+    if (!id) { msg.className = 'msg bad'; msg.textContent = 'Paste the link to a Google Drive folder (it contains /folders/).'; return; }
+    if (!CFG.driveApiKey) { msg.className = 'msg bad'; msg.textContent = 'Reading folders isn\u2019t switched on yet in this preview. You can still type each file\u2019s name on its card.'; return; }
+    msg.textContent = 'Reading the folder\u2026';
+    Deposit.listDriveFiles(id, CFG.driveApiKey, fetch.bind(window)).then(function (files) {
+      folderFiles = files.filter(function (f) { return !f.google_doc; });
+      var skipped = files.length - folderFiles.length;
+      msg.textContent = folderFiles.length ? folderFiles.length + ' file' + (folderFiles.length === 1 ? '' : 's') + ' found.' : 'The folder is empty.';
+      if (skipped) msg.textContent += ' ' + skipped + ' Google Docs, Sheets or Slides were left out: download them as PDF, Word or Excel files into the folder first.';
+      folderFiles.forEach(function (f) { $('file-list').appendChild(el('li', {}, [f.name, el('span', { class: 'size', text: size(f.size) })])); });
+      autoMatch(); render();
+    }, function (e) { msg.className = 'msg bad'; msg.textContent = e.message; });
+  });
+
+  function autoMatch() {
+    cards.forEach(function (c) {
+      if ((c.files || []).length || c.link_only) return;
+      var key = (c.doi || '').split('/').pop().toLowerCase();
+      var hit = folderFiles.filter(function (f) { return key && f.name.toLowerCase().indexOf(key) >= 0; });
+      if (hit.length === 1 && !used(hit[0], c)) c.files = [hit[0]];
+    });
+  }
+  function used(f, except) { return cards.some(function (c) { return c !== except && (c.files || []).some(function (g) { return g.name === f.name; }); }); }
+
+  // ---- adding cards ----
+  function add(card) { card._id = nextId++; card.files = card.files || []; cards.push(card); return card; }
+  $('blank').addEventListener('click', function () { add(Deposit.blankCard()); render(); });
+  $('look-up').addEventListener('click', function () {
+    var lines = $('paste').value.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!lines.length || !DATA) return;
+    var msg = $('paste-msg'); msg.className = 'msg'; msg.textContent = 'Looking up ' + lines.length + '\u2026';
+    var f = fetch.bind(window), errors = [];
+    Promise.all(lines.map(function (line) {
+      if (Deposit.cleanDoi(line)) {
+        return Deposit.lookupDoi(line, f).then(add, function (e) { errors.push(line + ': ' + e.message); var c = add(Deposit.blankCard()); c.doi = Deposit.cleanDoi(line); });
+      }
+      return Deposit.searchCitation(line, f).then(function (m) {
+        var c = add(Deposit.roughCard(line)); c._matches = m; c._citation = line;
+      }, function (e) { errors.push(line.slice(0, 60) + ': ' + e.message); add(Deposit.roughCard(line)); });
+    })).then(function () {
+      $('paste').value = ''; autoMatch(); render();
+      msg.className = errors.length ? 'msg bad' : 'msg';
+      msg.textContent = errors.length ? errors.join(' ') : 'Done. Check each card below.';
+    });
+  });
+
+  // ---- one card ----
+  function field(label, value, onInput, opts) {
+    opts = opts || {};
+    var input = opts.textarea ? el('textarea', { rows: 3 }) : el('input', { type: 'text', placeholder: opts.placeholder || false });
+    input.value = value || '';
+    input.addEventListener('input', function () { onInput(input.value); refresh(); });
+    return el('label', {}, [label, opts.hint ? el('span', { class: 'opt', text: ' ' + opts.hint }) : null, input]);
+  }
+
+  function kindSelect(c) {
+    var sel = el('select', { 'aria-label': 'Kind of work' });
+    sel.appendChild(el('option', { value: '', text: 'Choose\u2026' }));
+    var g1 = el('optgroup', { label: 'Common in STEMEd+' }), g2 = el('optgroup', { label: 'All Knowledge Commons Works kinds' });
+    DATA.kinds.forEach(function (k) { g1.appendChild(el('option', { value: 'k:' + k.label, text: k.label })); });
+    DATA.resource_types.forEach(function (t) { g2.appendChild(el('option', { value: 't:' + t.id, text: t.title || t.id })); });
+    sel.appendChild(g1); sel.appendChild(g2);
+    var kind = DATA.kinds.filter(function (k) { return c.kind ? k.label === c.kind : k.resource_type === c.resource_type && !k.keyword; })[0];
+    sel.value = kind ? 'k:' + kind.label : (c.resource_type ? 't:' + c.resource_type : '');
+    sel.addEventListener('change', function () {
+      var v = sel.value;
+      if (v.indexOf('k:') === 0) {
+        var k = DATA.kinds.filter(function (x) { return x.label === v.slice(2); })[0];
+        c.kind = k.label; c.resource_type = k.resource_type;
+        if (k.keyword && c.keywords.indexOf(k.keyword) < 0) c.keywords.push(k.keyword);
+      } else { c.kind = ''; c.resource_type = v.slice(2); }
+      render();
+    });
+    return el('label', {}, ['Kind of work', sel]);
+  }
+
+  function licenceSelect(c) {
+    var sel = el('select', { 'aria-label': 'Licence' }), found = Deposit.licenceId(c.licence_urls || []);
+    sel.appendChild(el('option', { value: '', text: 'Choose\u2026' }));
+    var byId = {}; DATA.licences.forEach(function (l) { byId[l.id] = l; });
+    var g1 = el('optgroup', { label: 'Common' }), g2 = el('optgroup', { label: 'All licences' });
+    COMMON_LICENCES.forEach(function (id) { if (byId[id]) g1.appendChild(el('option', { value: id, text: byId[id].title })); });
+    DATA.licences.forEach(function (l) { g2.appendChild(el('option', { value: l.id, text: l.title })); });
+    sel.appendChild(g1); sel.appendChild(g2);
+    sel.value = c.licence || found || '';
+    sel.addEventListener('change', function () { c.licence = sel.value; refresh(); });
+    var hint = found ? '(found with the DOI)' : (c.licence_urls || []).length ? '(the publisher\u2019s licence isn\u2019t an open one KC Works lists: choose the one you may share under)' : '';
+    return el('label', {}, ['Licence ', hint ? el('span', { class: 'opt', text: hint }) : null, sel]);
+  }
+
+  function peopleTable(c) {
+    var t = el('table', { class: 'people' });
+    c.creators.forEach(function (p, i) {
+      var row = el('tr');
+      function cell(key, ph) {
+        var inp = el('input', { type: 'text', placeholder: ph, 'aria-label': ph + ' of author ' + (i + 1) });
+        inp.value = p[key] || ''; inp.addEventListener('input', function () { p[key] = inp.value.trim(); refresh(); });
+        return el('td', {}, [inp]);
+      }
+      if (p.type === 'organizational') { var td = cell('name', 'Organization'); td.colSpan = 2; row.appendChild(td); }
+      else { row.appendChild(cell('family', 'Family name')); row.appendChild(cell('given', 'Given names')); }
+      row.appendChild(cell('orcid', 'ORCID iD'));
+      row.appendChild(el('td', {}, [el('button', { type: 'button', class: 'btn line small', text: 'Remove',
+        onclick: function () { c.creators.splice(i, 1); render(); } })]));
+      t.appendChild(row);
+    });
+    return el('fieldset', {}, [el('legend', { text: 'Authors or creators, in order' }), t, el('div', { class: 'row' }, [
+      el('button', { type: 'button', class: 'btn line small', text: 'Add a person', onclick: function () { c.creators.push({ type: 'personal', family: '', given: '', orcid: '' }); render(); } }),
+      el('button', { type: 'button', class: 'btn line small', text: 'Add an organization', onclick: function () { c.creators.push({ type: 'organizational', name: '', orcid: '' }); render(); } })
+    ])]);
+  }
+
+  function filePicker(c) {
+    var box = el('fieldset', {}, [el('legend', { text: 'File' })]);
+    var only = el('input', { type: 'checkbox' }); only.checked = !!c.link_only;
+    only.addEventListener('change', function () { c.link_only = only.checked; if (only.checked) c.files = []; render(); });
+    if (!c.link_only) {
+      if (folderFiles.length) {
+        var pick = el('div', { class: 'pick' });
+        folderFiles.forEach(function (f) {
+          var cb = el('input', { type: 'checkbox' }); cb.checked = c.files.some(function (g) { return g.name === f.name; });
+          var taken = !cb.checked && used(f, c); cb.disabled = taken;
+          cb.addEventListener('change', function () {
+            c.files = cb.checked ? c.files.concat([f]) : c.files.filter(function (g) { return g.name !== f.name; }); refresh();
+          });
+          pick.appendChild(el('label', {}, [cb, ' ' + f.name + ' ', el('span', { class: 'size', text: size(f.size) + (taken ? ', on another card' : '') })]));
+        });
+        box.appendChild(pick);
+      } else {
+        var inp = el('input', { type: 'text', placeholder: 'File name in your folder, for example ruiz-2025.pdf' });
+        inp.value = c.files.map(function (f) { return f.name; }).join(', ');
+        inp.addEventListener('input', function () {
+          c.files = inp.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean).map(function (n) { return { name: n, size: 0 }; }); refresh();
+        });
+        box.appendChild(el('label', {}, [el('span', { class: 'opt', text: 'Read your folder in step 2 to choose from a list, or type the file name.' }), inp]));
+      }
+    }
+    box.appendChild(el('label', { style: 'font-weight:400;margin-top:6px' }, [only, ' Link only: no file (the record points to where the work is published)']));
+    return box;
+  }
+
+  function matchChooser(c) {
+    var box = el('div', { class: 'matches' });
+    if (!c._matches.length) {
+      box.appendChild(el('p', { style: 'margin:0', text: 'No match was found in Crossref. Fill in the card below. We started it from your citation.' }));
+      box.appendChild(el('button', { type: 'button', class: 'btn line small', text: 'OK', onclick: function () { delete c._matches; render(); } }));
+      return box;
+    }
+    box.appendChild(el('p', { style: 'margin:0 0 4px;font-weight:600', text: 'Is it one of these?' }));
+    var name = 'm' + c._id;
+    c._matches.forEach(function (m, i) {
+      box.appendChild(el('label', {}, [el('input', { type: 'radio', name: name, value: i, checked: i === 0 }), ' ' + m.label + ' ', el('span', { class: 'hint', text: 'doi:' + m.doi })]));
+    });
+    box.appendChild(el('div', { class: 'row' }, [
+      el('button', { type: 'button', class: 'btn small', text: 'Use this one', onclick: function () {
+        var i = +box.querySelector('input[name=' + name + ']:checked').value;
+        Deposit.lookupDoi(c._matches[i].doi, fetch.bind(window)).then(function (filled) {
+          Object.keys(filled).forEach(function (k) { c[k] = filled[k]; }); delete c._matches; autoMatch(); render();
+        }, function (e) { alert(e.message); });
+      } }),
+      el('button', { type: 'button', class: 'btn line small', text: 'None of these', onclick: function () { c._matches = []; render(); } })
+    ]));
+    return box;
+  }
+
+  function cardView(c, n) {
+    var issues = Deposit.problems(c);
+    var head = el('div', { class: 'card-head' }, [el('h3', { text: n + '. ' + (c.title || 'New work').slice(0, 110) }),
+      el('span', { class: 'status', text: issues.length ? 'Needs ' + issues.length + ' fix' + (issues.length === 1 ? '' : 'es') : 'Ready' })]);
+    var box = el('article', { class: 'card' + (issues.length ? '' : ' ready'), 'data-id': c._id }, [head]);
+    box.appendChild(el('p', { class: 'from', text: c.source === 'doi' ? 'Filled in from DOI ' + c.doi + '. Check it.' :
+      c.source === 'citation' ? 'Started from your citation.' : 'Blank card.' }));
+    if (c._matches) { box.appendChild(matchChooser(c)); return box; }
+    var g = el('div', { class: 'grid' }, [kindSelect(c), field('Date published or shared', c.date, function (v) { c.date = v.trim(); }, { placeholder: '2024 or 2024-05 or 2024-05-01' }),
+      field('DOI', c.doi, function (v) { c.doi = Deposit.cleanDoi(v); }, { hint: '(if it has one)' })]);
+    box.appendChild(field('Title', c.title, function (v) { c.title = v; box.querySelector('h3').textContent = n + '. ' + (v || 'New work').slice(0, 110); }));
+    box.appendChild(g);
+    box.appendChild(peopleTable(c));
+    if (c.resource_type === 'textDocument-journalArticle') {
+      c.journal = c.journal || { title: '', volume: '', issue: '', pages: '', issn: '' };
+      box.appendChild(el('div', { class: 'grid', style: 'margin-top:12px' }, [
+        field('Journal', c.journal.title, function (v) { c.journal.title = v; }),
+        field('Volume', c.journal.volume, function (v) { c.journal.volume = v; }),
+        field('Issue', c.journal.issue, function (v) { c.journal.issue = v; }),
+        field('Pages', c.journal.pages, function (v) { c.journal.pages = v; })]));
+    }
+    if (c.resource_type === 'textDocument-bookSection') {
+      c.book = c.book || { title: '', pages: '', isbn: '', place: '' };
+      box.appendChild(el('div', { class: 'grid', style: 'margin-top:12px' }, [
+        field('Book title', c.book.title, function (v) { c.book.title = v; }),
+        field('Pages', c.book.pages, function (v) { c.book.pages = v; }),
+        field('ISBN', c.book.isbn, function (v) { c.book.isbn = v; })]));
+    }
+    box.appendChild(el('div', { style: 'margin-top:12px' }, [field('Abstract or description', c.description, function (v) { c.description = v; }, { textarea: true })]));
+    box.appendChild(el('div', { class: 'grid', style: 'margin-top:12px' }, [
+      field('Keywords', c.keywords.join(', '), function (v) { c.keywords = v.split(',').map(function (s) { return s.trim(); }).filter(Boolean); }, { hint: '(separated by commas)' }),
+      licenceSelect(c)]));
+    box.appendChild(filePicker(c));
+    var checks = el('ul', { class: 'checks' }); issues.forEach(function (m) { checks.appendChild(el('li', { text: m })); });
+    box.appendChild(checks);
+    box.appendChild(el('div', { class: 'row' }, [el('button', { type: 'button', class: 'btn line small', text: 'Remove this work',
+      onclick: function () { cards = cards.filter(function (x) { return x !== c; }); render(); } })]));
+    return box;
+  }
+
+  function render() {
+    var host = $('cards'); host.innerHTML = '';
+    cards.forEach(function (c, i) { host.appendChild(cardView(c, i + 1)); });
+    summarize();
+  }
+
+  // Update a card's checks and the summary without rebuilding inputs (keeps the cursor where it is).
+  function refresh() {
+    cards.forEach(function (c) {
+      var box = document.querySelector('.card[data-id="' + c._id + '"]'); if (!box || c._matches) return;
+      var issues = Deposit.problems(c), list = box.querySelector('.checks');
+      box.className = 'card' + (issues.length ? '' : ' ready');
+      box.querySelector('.status').textContent = issues.length ? 'Needs ' + issues.length + ' fix' + (issues.length === 1 ? '' : 'es') : 'Ready';
+      list.innerHTML = ''; issues.forEach(function (m) { list.appendChild(el('li', { text: m })); });
+    });
+    summarize();
+  }
+
+  function summarize() {
+    var o = owner(), all = [];
+    if (!o.full_name.trim()) all.push('Add your name in step 1.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email.trim())) all.push('Add your email address in step 1.');
+    if (cards.some(function (c) { return (c.files || []).length; }) && !Deposit.driveFolderId($('folder').value)) all.push('Paste your Google Drive folder link in step 2.');
+    if (cards.some(function (c) { return c._matches; })) all.push('Choose a match (or "None of these") for each citation.');
+    all = all.concat(Deposit.batchProblems(cards));
+    var waiting = cards.filter(function (c) { return c._matches || Deposit.problems(c).length; }).length;
+    var ready = cards.length - waiting;
+    $('summary').textContent = !cards.length ? 'Add at least one work.' :
+      ready + ' of ' + cards.length + ' work' + (cards.length === 1 ? '' : 's') + ' ready.' + (waiting ? ' Fix the cards marked "Needs" above.' : '');
+    var list = $('all-checks'); list.innerHTML = ''; all.forEach(function (m) { list.appendChild(el('li', { text: m })); });
+    var ok = cards.length && !waiting && !all.length;
+    $('download').disabled = !ok;
+    $('submit').disabled = !ok || !CFG.submitOpen;
+  }
+  ['o-name', 'o-email', 'o-kc', 'o-orcid', 'folder'].forEach(function (id) { $(id).addEventListener('input', summarize); });
+
+  $('download').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(Deposit.submission(owner(), $('folder').value, cards), null, 2)], { type: 'application/json' });
+    var a = el('a', { href: URL.createObjectURL(blob), download: 'stemedplus-deposit.json' }); document.body.appendChild(a); a.click(); a.remove();
+  });
+  if (CFG.submitOpen) $('preview-note').hidden = true;
+})();
+</script>
+<footer class="sp-footer"><div class="sp-fin"><p><strong>This site is part of <a href="https://stemedplus.org/">STEMEd+ Commons</a>, a Commons within <a href="https://hcommons.org/">Knowledge Commons</a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. STEMEd+ Commons also develops </strong><a href="https://stemedplus.org/humeta/">HuMeta</a><strong>, open metadata for the human sciences. As an open access platform, STEMEd+ Commons helps ensure STEM+ teaching and STEM+ education research are accessible for all people, in all communities. This material is based upon work supported by the National Science Foundation under grants </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271">OAC-2226271</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946">DRL-2321946</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819">OAC-2531819</a> and by Michigan State University through the <a href="https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support">Jenison Fund</a>.</p></div><script data-goatcounter="https://stemedplus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></footer>
+</body>
+</html>
