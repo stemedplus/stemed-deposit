@@ -1,0 +1,131 @@
+/* STEMEd+ Commons shared look for the STEMEd+ sites on GitHub Pages
+   (Jobs, Funding, Conferences, Digest, Graduate Programs, HuMeta Library).
+   Matches stemedplus.org: green band with the white logo, Manrope, green accents, rounded buttons.
+   Canonical copy: HuMeta standard/stemedplus_theme/. Load it after a site's own styles. */
+
+@font-face {
+  font-family: "Manrope";
+  src: url("manrope.woff") format("woff");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --sp-green: #014704;
+  --sp-green-dark: #013303;
+  --sp-green-soft: #e9f2e9;
+  --sp-green-line: #c6dcc7;
+  --sp-rust: #993319;
+  --accent: var(--sp-green);
+  --soft: var(--sp-green-soft);
+  --softline: var(--sp-green-line);
+  --accent-soft: var(--sp-green-soft);
+}
+
+body { font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3, h4 { font-family: "Manrope", system-ui, sans-serif; letter-spacing: -0.01em; }
+h1 { font-weight: 800; }
+a { color: var(--sp-green); }
+
+/* The green band, matching the stemedplus.org header: logo on the left, the stemedplus.org menu
+   (with submenus) on the right, then "Log in". Built by sp_bar.py; needs no JavaScript. */
+.sp-bar { background: var(--sp-green); color: #fff; font-family: "Manrope", system-ui, sans-serif; }
+.sp-bar .sp-in { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px;
+                 min-height: 140px; padding: 10px 10px; flex-wrap: nowrap; }
+.sp-logo { display: block; flex: none; }
+.sp-logo img { display: block; height: 91px; width: auto; }
+.sp-bar a { color: #fff; }
+.sp-bar a:focus-visible, .sp-burger:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.sp-nav { margin-left: auto; }
+.sp-nav ul { list-style: none; margin: 0; padding: 0; }
+.sp-top { display: flex; margin: 0; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 19.2px;
+          font-size: 18px; font-weight: 600; letter-spacing: -0.1px; line-height: 1.4; }
+.sp-top > li { position: relative; display: flex; align-items: center; gap: 4px; }
+.sp-top a { text-decoration: none; }
+.sp-top a:hover, .sp-top a:focus-visible, .sp-top a[aria-current="page"] { text-decoration: underline; }
+.sp-has.sp-here > a { text-decoration: underline; }
+.sp-chev { flex: none; transition: transform .15s; }
+.sp-sub { position: absolute; left: 0; top: 100%; z-index: 50; min-width: 220px; background: #fff; color: #111;
+          border: 1px solid rgba(0, 0, 0, .15); visibility: hidden; opacity: 0;
+          /* A grace period before closing: the panel fades after .35s and is gone at .5s, so a wobble or a
+             diagonal move toward it doesn't shut it. Opening stays immediate (the rule below). */
+          transition: opacity .15s ease .35s, visibility 0s linear .5s; }
+/* An invisible bridge above each open panel, so the pointer stays "inside" while moving down to it. Find's wide
+   panel starts about 40px below the word Find; without this, crossing that strip closed it. */
+.sp-sub::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
+.sp-mega::before { height: 48px; }
+.sp-sub a { display: block; color: #111; padding: 9px 18px; white-space: nowrap; }
+.sp-sub a[aria-current="page"] { text-decoration: underline; }
+.sp-has:hover > .sp-sub, .sp-has:focus-within > .sp-sub { visibility: visible; opacity: 1; transition-delay: 0s, 0s; }
+.sp-has:hover > .sp-chev, .sp-has:focus-within > .sp-chev { transform: rotate(180deg); }
+.sp-label { font: inherit; color: #fff; background: none; border: 0; padding: 0; cursor: pointer; }
+.sp-label:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.sp-has.sp-here > .sp-label { text-decoration: underline; }
+/* Find: one wide panel under the band, with headed groups side by side (no second layer of menus). */
+.sp-bar .sp-in { position: relative; }
+.sp-top > li.sp-has-mega { position: static; }
+.sp-mega { left: 10px; right: 10px; top: calc(100% - 18px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+           gap: 8px 28px; padding: 18px 24px 20px; border-radius: 0 0 12px 12px; box-shadow: 0 12px 28px rgba(0, 0, 0, .18); }
+.sp-mega-small { left: auto; right: 0; top: 100%; width: 560px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sp-mega-one { width: 300px; grid-template-columns: 1fr; }
+.sp-mega-three { width: 780px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sp-mega ul { list-style: none; margin: 0; padding: 0; }
+.sp-mega a { padding: 6px 0; white-space: normal; font-weight: 600; color: var(--sp-green); }
+.sp-head { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 2px solid #d7ead7; font-size: 12px; font-weight: 800;
+           letter-spacing: .08em; text-transform: uppercase; color: #4a564a; }
+.sp-btn a { display: inline-block; background: var(--sp-rust); color: #fff; border-radius: 9999px; padding: 7px 18px; font-weight: 800; }
+.sp-btn a:hover, .sp-btn a:focus-visible { text-decoration: none; filter: brightness(1.12); }
+.sp-login { flex: none; font-size: 18px; font-weight: 700; text-decoration: underline; }
+.sp-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.sp-burger { display: none; cursor: pointer; color: #fff; margin: 0; font-size: 16px; font-weight: 700; align-items: center; gap: 8px; margin-left: auto; }
+.sp-burger-icon, .sp-burger-icon::before, .sp-burger-icon::after { display: block; width: 22px; height: 2px; background: #fff; position: relative; }
+.sp-burger-icon::before, .sp-burger-icon::after { content: ""; position: absolute; left: 0; }
+.sp-burger-icon::before { top: -7px; } .sp-burger-icon::after { top: 7px; }
+.sp-toggle:focus-visible + .sp-burger { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Narrow screens: a "Menu" button opens the whole menu as a list under the band. */
+/* STEMEd+ Commons footer, as on stemedplus.org */
+.sp-footer { background: var(--sp-green); color: #fff; font-family: "Manrope", system-ui, sans-serif;
+  font-size: 14px; line-height: 1.4; text-align: center; padding: 30px 50px; margin-top: 40px; }
+.sp-footer .sp-fin { max-width: 90%; margin: 0 auto; }
+.sp-footer p { margin: 0; }
+.sp-footer .sp-refresh { margin: 0 auto 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.35); font-weight: 700; }
+.sp-footer a { color: #fff; text-decoration: underline; }
+.sp-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 700px) { .sp-footer { padding: 24px 20px; } .sp-footer .sp-fin { max-width: none; } }
+
+@media (max-width: 1100px) {
+  .sp-bar .sp-in { flex-wrap: wrap; min-height: 0; padding: 12px 16px; gap: 10px 18px; }
+  .sp-logo img { height: 60px; }
+  .sp-burger { display: inline-flex; }
+  .sp-nav { display: none; order: 5; flex-basis: 100%; margin: 0; }
+  .sp-toggle:checked ~ .sp-nav { display: block; }
+  .sp-top { display: block; padding: 6px 0 10px; }
+  .sp-top > li { display: block; padding: 6px 0; }
+  .sp-chev { display: none; }
+  .sp-nav .sp-sub { position: static; visibility: visible; opacity: 1; background: none; border: 0; min-width: 0; padding: 2px 0 0 16px; transition: none; }
+  .sp-nav .sp-sub::before { content: none; }
+  .sp-sub a { color: #fff; padding: 4px 0; white-space: normal; font-weight: 500; }
+  .sp-label { font-size: 18px; font-weight: 600; cursor: default; }
+  .sp-mega, .sp-mega-small { display: block; box-shadow: none; padding: 2px 0 0 16px; border-radius: 0; width: auto; }
+  .sp-mega a { color: #fff; font-weight: 500; padding: 3px 0; }
+  .sp-head { color: #cfe5cf; border: 0; margin: 8px 0 2px; padding: 0; }
+  .sp-btn { padding-top: 10px !important; }
+  .sp-login { font-size: 16px; }
+}
+
+/* Buttons and pills, as on stemedplus.org. */
+.btn, .navbtn { border-radius: 9999px !important; }
+.btn { background: var(--sp-green); color: #fff; }
+.btn.secondary { background: #fff; color: var(--sp-green); border: 1px solid var(--sp-green); }
+.btn:hover { filter: brightness(1.12); }
+
+/* The "part of STEMEd+ Commons" box. */
+.join { background: var(--sp-green-soft); border-color: var(--sp-green-line); }
+
+input:focus, select:focus, textarea:focus { outline-color: var(--sp-green); }
+
+.notice { border-color: var(--sp-green-line); }
+
+.sp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

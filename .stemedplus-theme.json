@@ -1,0 +1,6 @@
+{
+  "asset_dirs": ["site"],
+  "bars": [
+    {"file": "site/index.html", "current": "https://stemedplus.github.io/stemed-deposit/", "refresh_note": false}
+  ]
+}

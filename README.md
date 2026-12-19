@@ -72,6 +72,41 @@ and [metadata reference](https://mesh-research.github.io/knowledge-commons-works
 
 The two lists in `stemed_deposit/data/` are copied from KC Works' repository; each file names the copy it came from.
 
+## The form (step 2)
+
+`site/` holds the page members use; `site/deposit.js` does the same lookups and checks as the Python (tests compare
+the two on the same records). The page:
+
+1. **About you**: name, email (the one on their Knowledge Commons account), KC username, ORCID.
+2. **Your files**: the link to a Google Drive folder shared as "Anyone with the link". The page lists its files
+   (Google Docs, Sheets and Slides are left out: members download them as PDF, Word or Excel first).
+3. **Your works**: paste DOIs or citations, one per line, or add blank cards. A DOI fills in its card; a citation
+   shows up to three Crossref matches to choose from, or starts a card from the citation. Each card shows what still
+   needs fixing. A file whose name contains the end of the work's DOI is attached automatically.
+4. **Submit**: shows what's left to fix across all works. Until submitting opens (step 3), members can download a
+   copy of what they would send (`stemed-deposit/1` JSON: owner, Drive folder, works).
+
+The page also tells members:
+
+* A folder must be set to "anyone with the link," which some members may not want even briefly. Those members could
+  use a Google Form with file upload instead, which keeps files private but needs a Google sign-in. That could be a
+  later addition.
+* Very large files, such as big data sets, still go one at a time on KC Works' side. That's handled already.
+
+### Publishing it
+
+`Publish the form` (`.github/workflows/pages.yml`) builds the page on every change to `main` and publishes it to
+https://stemedplus.github.io/stemed-deposit/. It needs:
+
+* **GitHub Pages** on, with Source set to "GitHub Actions" (Settings › Pages).
+* **Actions variables** (Settings › Secrets and variables › Actions › Variables):
+  * `DRIVE_API_KEY`: a Google API key with only the Google Drive API allowed, restricted to the website
+    `https://stemedplus.github.io/*`. It can read only folders shared with "anyone with the link". It is written into
+    the published page (a browser key has to be), never into this repository.
+  * `SUBMIT_OPEN`: leave unset (or `false`) until the import workflow is ready; `true` turns the Submit button on.
+
+The page has `noindex` while it's a preview.
+
 ## Try it
 
 Python 3.11 or later, no other packages.
